@@ -73,6 +73,8 @@ bash installer.sh
 | `wifux help` | Open the built-in interactive help guide |
 | `wifux fix` | Fix root / superuser issues |
 | `wifux contact` | Contact the developer |
+| `wifux vuln-update` | Update the community vulnerable-router model list |
+| `wifux vuln-contribute` | Export your local router models to contribute (no credentials) |
 
 ---
 

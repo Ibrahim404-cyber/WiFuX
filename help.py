@@ -310,7 +310,7 @@ def section_commands():
   {G}--pixie-list{RS}       Show all Pixie Dust vulnerable routers
   {G}--list-all-models{RS}  Show all router models in database
 
-{Y}  ─── Quick Launch ───{RS}\n  {G}wifux{RS}              Run with default settings (wlan0 + Pixie Dust)\n  {G}wifux menu{RS}         Open WiFuX interactive menu (no auto-attack)\n  {G}wifux old{RS}          Run old engine (w1.py) with wlan0\n  {G}wifux update{RS}       Update WiFuX to latest version\n  {G}wifux help{RS}         Show this help guide\n  {G}wifux fix{RS}          Fix root/superuser issues\n  {G}wifux contact{RS}      Contact the developer (IK)\n\n{Y}  ─── Android / Termux ───{RS}
+{Y}  ─── Quick Launch ───{RS}\n  {G}wifux{RS}              Run with default settings (wlan0 + Pixie Dust)\n  {G}wifux menu{RS}         Open WiFuX interactive menu (no auto-attack)\n  {G}wifux old{RS}          Run old engine (w1.py) with wlan0\n  {G}wifux update{RS}       Update WiFuX to latest version\n  {G}wifux help{RS}         Show this help guide\n  {G}wifux fix{RS}          Fix root/superuser issues\n  {G}wifux contact{RS}      Contact the developer (IK)\n  {G}wifux vuln-update{RS}  Update vulnerable-router model list\n  {G}wifux vuln-contribute{RS}  Export your models to contribute\n\n{Y}  ─── Android / Termux ───{RS}
   {G}--dts{RS}              Don't touch Android WiFi settings
   {G}--mtk-wifi{RS}         Enable MediaTek WiFi driver
   {G}--handle-rfkill{RS}    Auto-unblock if rfkill is blocking WiFi
@@ -617,6 +617,12 @@ def section_wifux_commands():
 
   {G}wifux contact{RS}
   ↳ Contact the developer (IK)
+
+  {G}wifux vuln-update{RS}
+  ↳ Update the community vulnerable-router model list
+
+  {G}wifux vuln-contribute{RS}
+  ↳ Export your local router models to contribute (no credentials)
 
 {LINE2}
 {G}  ─── With Arguments (Advanced) ───{RS}

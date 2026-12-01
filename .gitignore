@@ -4,3 +4,5 @@ reports/
 store/
 *.log
 .venv/
+contribute_vulnwsc.txt
+vulnwsc.txt.bak

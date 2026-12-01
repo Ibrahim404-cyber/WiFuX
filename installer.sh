@@ -74,6 +74,17 @@ if [ "\$1" == "contact" ]; then
     exit 0
 fi
 
+# Vulnerable-router model list Logic (public model names only — no credentials)
+if [ "\$1" == "vuln-update" ]; then
+    python vuln_update.py
+    exit 0
+fi
+
+if [ "\$1" == "vuln-contribute" ]; then
+    python vuln_update.py export
+    exit 0
+fi
+
 # Menu Logic
 if [ "\$1" == "menu" ]; then
     sudo python main.py
@@ -111,6 +122,8 @@ echo -e "\033[1;32m  │\033[0m  \033[1;37mwifux update\033[0m  → Update WiFuX
 echo -e "\033[1;32m  │\033[0m  \033[1;37mwifux help\033[0m    → Show help & usage info"
 echo -e "\033[1;32m  │\033[0m  \033[1;37mwifux fix\033[0m     → Fix root/superuser issues"
 echo -e "\033[1;32m  │\033[0m  \033[1;37mwifux contact\033[0m → Contact the developer (IK)"
+echo -e "\033[1;32m  │\033[0m  \033[1;37mwifux vuln-update\033[0m → Update vulnerable-router model list"
+echo -e "\033[1;32m  │\033[0m  \033[1;37mwifux vuln-contribute\033[0m → Export your models to contribute"
 echo -e "\033[1;32m  │\033[0m  \033[1;37mwifux menu\033[0m    → Run WiFuX interactive menu"
 echo -e "\033[1;32m  │\033[0m  \033[1;37mwifux old\033[0m     → Run WiFuX old engine (w1.py)"
 echo -e "\033[1;32m  └───────────────────────────────────────────┘\033[0m"
