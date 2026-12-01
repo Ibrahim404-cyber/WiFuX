@@ -6,3 +6,4 @@ store/
 .venv/
 contribute_vulnwsc.txt
 vulnwsc.txt.bak
+.vuln_sync

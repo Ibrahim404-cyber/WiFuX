@@ -303,6 +303,7 @@ def section_commands():
 {Y}  ─── Network Scan ───{RS}
   {G}--vuln-list{RS}       File with list of vulnerable devices
   {G}--auto-vuln-list{RS}  Auto-add cracked devices to vuln list
+  {G}--no-autoupdate{RS}   Skip community list auto-sync on launch
   {G}-r{RS}, {G}--reverse-scan{RS} Reverse the network list order
   {G}--detect-weak-algo{RS} Detect routers with weak WPS algorithm
   {G}--signal-analysis{RS}  Analyze signal strength before attack

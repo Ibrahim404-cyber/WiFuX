@@ -76,6 +76,9 @@ bash installer.sh
 | `wifux vuln-update` | Update the community vulnerable-router model list |
 | `wifux vuln-contribute` | Export your local router models to contribute (no credentials) |
 
+> The community vulnerable-router list **auto-syncs when you launch** WiFuX (at most once/24h).
+> Disable it with `--no-autoupdate`. Only public router model names are fetched — never credentials.
+
 ---
 
 ## Usage

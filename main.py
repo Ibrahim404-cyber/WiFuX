@@ -4988,6 +4988,62 @@ class WiFuXParser(argparse.ArgumentParser):
         sys.exit(2)
 
 
+def _auto_vuln_sync(force=False):
+    """Silently sync the community vulnerable-router MODEL list on startup (opt-out via --no-autoupdate).
+    Downloads only public router model names; it never reads or uploads BSSID/SSID/password/location."""
+    try:
+        import urllib.request
+        here = os.path.dirname(os.path.abspath(__file__))
+        local_list = os.path.join(here, 'vulnwsc.txt')
+        stamp = os.path.join(here, '.vuln_sync')
+        now = time.time()
+        if not force:
+            try:
+                if now - os.path.getmtime(stamp) < 86400:  # at most once per 24h
+                    return
+            except Exception:
+                pass
+
+        url = 'https://raw.githubusercontent.com/Ibrahim404-cyber/WiFuX/main/vulnwsc.txt'
+        req = urllib.request.Request(url, headers={'User-Agent': 'WiFuX-auto-sync'})
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            community = resp.read().decode('utf-8', errors='replace').splitlines()
+
+        def _m(line):
+            return line.split('#', 1)[0].strip()
+
+        have = set()
+        local = []
+        if os.path.exists(local_list):
+            for ln in open(local_list, 'r', encoding='utf-8', errors='replace'):
+                m = _m(ln)
+                if m and m not in have:
+                    have.add(m)
+                    local.append(m)
+        added = 0
+        for ln in community:
+            m = _m(ln)
+            if m and m not in have:
+                have.add(m)
+                local.append(m)
+                added += 1
+        if (added or not os.path.exists(local_list)) and local:
+            if os.path.exists(local_list):
+                try:
+                    shutil.copy2(local_list, local_list + '.bak')
+                except Exception:
+                    pass
+            with open(local_list, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(local) + '\n')
+        try:
+            with open(stamp, 'w') as f:
+                f.write(str(int(now)))
+        except Exception:
+            pass
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
     import argparse
     parser = WiFuXParser(
@@ -5007,6 +5063,7 @@ if __name__ == "__main__":
     parser.add_argument('--recurring-delay', type=str, default=None, metavar='X:Y', help='Sleep Y seconds every X attempts (e.g. 10:5)')
     parser.add_argument('--iface-down', action='store_true', help='Down network interface when the work is finished')
     parser.add_argument('--vuln-list', type=str, default=os.path.dirname(os.path.abspath(sys.argv[0])) + '/vulnwsc.txt', help='Use custom file with vulnerable devices list')
+    parser.add_argument('--no-autoupdate', action='store_true', help='Do not auto-sync the community vulnerable-router list on startup')
     parser.add_argument('-l', '--loop', action='store_true', help='Run in a loop')
     parser.add_argument('-r', '--reverse-scan', action='store_true', help='Reverse order of networks in the list of networks')
     parser.add_argument('--mtk-wifi', action='store_true', help='Activate MediaTek Wi-Fi interface driver')
@@ -5081,6 +5138,10 @@ if __name__ == "__main__":
         sys.exit(0)
 
     args = parser.parse_args()
+    # Auto-sync the community vulnerable-router model list (opt-out with --no-autoupdate).
+    # Only public router model names are fetched — never credentials or network data.
+    if not getattr(args, 'no_autoupdate', False):
+        _auto_vuln_sync()
 
     if args.list_sessions:
         sessions_dir = str(pathlib.Path.home() + '/.WiFuX/sessions/')
