@@ -1,17 +1,3 @@
-WiFuX v2.0 — Automated WPS/WPA security auditing tool for Android / Termux
-Copyright (C) 2026 Ibrahim Khalil (IK)  <https://github.com/Ibrahim404-cyber>
-
-Based on OneShotPin (c) 2017 by rofl0r (GPL-3.0).
-
-This program is free software: you can redistribute it and/or modify it under
-the terms of the GNU General Public License as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later version.
-This program is distributed in the hope that it will be useful, but WITHOUT ANY
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-===============================================================================
-
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
@@ -686,3 +672,9 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+
+===============================================================================
+WiFuX v2.0 — Copyright (C) 2026 Ibrahim Khalil (IK) <https://github.com/Ibrahim404-cyber>
+Based on OneShotPin (c) 2017 by rofl0r (GPL-3.0).
+===============================================================================
