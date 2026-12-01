@@ -12,7 +12,7 @@ import sys
 # ─────────────────────────────────────────────
 CONTACTS = {
     1: {"name": "GitHub",   "url": "https://github.com/Ibrahim404-cyber"},
-    2: {"name": "Facebook", "url": "https://www.facebook.com/search/top?q=Ibrahim%20Khalil"},
+    2: {"name": "Facebook", "url": "https://www.facebook.com/61591683261325"},
     3: {"name": "Website",  "url": "https://ibrahimkholil.bio.link"},
 }
 

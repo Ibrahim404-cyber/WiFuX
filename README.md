@@ -14,6 +14,7 @@
 [![Version](https://img.shields.io/badge/version-2.0-brightgreen)](https://github.com/Ibrahim404-cyber/WiFuX/releases)
 [![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-blue)](https://termux.dev)
 [![Visitors](https://visitor-badge.laobi.icu/badge?page_id=Ibrahim404-cyber.wifux)](https://github.com/Ibrahim404-cyber/WiFuX)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 </div>
 
@@ -162,6 +163,12 @@ WiFuX is provided for educational and authorized penetration testing purposes on
 
 ---
 
+## Screenshots
+
+![WiFuX terminal](public/Screenshot_20261201_102908_Termux.jpg)
+
+---
+
 ## Contributing
 
 Want to help? Two ways:
@@ -175,6 +182,14 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the rules.
 
 ---
 
+## License
+
+This project is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+
+Based on OneShotPin (c) 2017 by [rofl0r](https://github.com/rofl0r).
+
+---
+
 ## Author
 
 **Ibrahim Khalil (IK)**
@@ -182,7 +197,7 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the rules.
 | Platform | Link |
 |---|---|
 | GitHub | [Ibrahim404-cyber](https://github.com/Ibrahim404-cyber) |
-| Facebook | [Ibrahim Khalil](https://www.facebook.com/search/top?q=Ibrahim%20Khalil) |
+| Facebook | [Ibrahim Khalil](https://www.facebook.com/61591683261325) |
 | Website | [ibrahimkholil.bio.link](https://ibrahimkholil.bio.link) |
 
 Honorable mentions include: rofl0r, Rayhan, Alamin, Sojib, Sanji, Mustakin, Sakib, rizzi
