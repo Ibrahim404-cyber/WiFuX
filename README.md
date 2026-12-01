@@ -159,6 +159,19 @@ WiFuX is provided for educational and authorized penetration testing purposes on
 
 ---
 
+## Contributing
+
+Want to help? Two ways:
+
+- **Add vulnerable router models** — run `wifux vuln-contribute` (models only, no credentials) and open a Pull Request, or use the **"Add a vulnerable router model"** issue form.
+- **Code** — bug fixes, features and report/UI improvements are welcome.
+
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the rules.
+
+> ⚠️ Never share BSSID, SSID, WiFi passwords or location. Only public router **model** names are accepted.
+
+---
+
 ## Author
 
 **Ibrahim Khalil (IK)**

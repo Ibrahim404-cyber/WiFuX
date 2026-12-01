@@ -1,0 +1,55 @@
+name: Add a vulnerable router model
+description: Suggest a router model known to be WPS / Pixie Dust vulnerable for the community list
+title: "[Model] <router model>"
+labels: ["vulnerable-router", "community-list"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping the community! This adds a **public router model name** to `vulnwsc.txt`.
+        It makes WiFuX detect more vulnerable devices for everyone.
+
+        > ⚠️ **Do NOT include any BSSID, SSID, WiFi password, or location.**
+        > Only public router **model** names are collected here.
+  - type: input
+    id: model
+    attributes:
+      label: Router model
+      description: The exact model string as shown by the router/AP, e.g. "Archer C20 5.0" or "TL-WR841N 14.0"
+      placeholder: "Archer C20 5.0"
+    validations:
+      required: true
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor / brand
+      placeholder: "TP-Link"
+    validations:
+      required: false
+  - type: dropdown
+    id: vuln_type
+    attributes:
+      label: Vulnerability type
+      options:
+        - Pixie Dust
+        - WPS PIN (default / algorithmic)
+        - WPS PIN (online bruteforce)
+        - Unknown / other
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Firmware version, how you found it, etc. Do not include personal or credential data.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This contains NO BSSID, SSID, WiFi password, or location.
+          required: true
+        - label: This is a public router model name, not a specific person's network.
+          required: true
